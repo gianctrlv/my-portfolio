@@ -3,7 +3,30 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Gian Ahron Lagahit — Developer Portfolio</title>
+
+<!-- ── SEO ──────────────────────────────────────── -->
+<title>Gian Ahron Lagahit — IT Student & Future Software Engineer</title>
+<meta name="description" content="Portfolio of Gian Ahron Lagahit — 3rd-year IT student at Cordova Public College. Passionate about software development, system design, and building clean, efficient digital solutions." />
+<meta name="keywords" content="Gian Lagahit, IT student, software developer, portfolio, Cordova Public College, Cebu, Philippines, web development, PHP, JavaScript" />
+<meta name="author" content="Gian Ahron Tolo Lagahit" />
+<meta name="robots" content="index, follow" />
+
+<!-- ── Open Graph ─────────────────────────────── -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Gian Ahron Lagahit — Developer Portfolio" />
+<meta property="og:description" content="IT Student & Future Software Engineer. I build systems that solve real-world problems. Minimal. Clean. Efficient." />
+<meta property="og:image" content="https://gianlagahit.netlify.app/og-image.png" />
+<meta property="og:url" content="https://gianlagahit.netlify.app" />
+<meta property="og:site_name" content="Gian Lagahit Portfolio" />
+
+<!-- ── Twitter Card ───────────────────────────── -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Gian Ahron Lagahit — Developer Portfolio" />
+<meta name="twitter:description" content="IT Student & Future Software Engineer. Building clean, efficient digital solutions." />
+
+<!-- ── Favicon (inline SVG as data URI) ──────── -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230a0a0a'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial Black,sans-serif' font-weight='900' font-size='18' fill='%23f0f0f0'>G</text></svg>" />
+
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
@@ -24,7 +47,28 @@
     --font-display: 'Syne', sans-serif;
     --font-body: 'DM Sans', sans-serif;
     --font-mono: 'DM Mono', monospace;
+    --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
   }
+
+  /* Light mode */
+  body.light-mode {
+    --bg: #f8f8f6;
+    --surface: #ffffff;
+    --surface-2: #f2f2f0;
+    --border: rgba(0,0,0,0.08);
+    --border-hover: rgba(0,0,0,0.18);
+    --text: #111111;
+    --text-muted: #888888;
+    --text-dim: #cccccc;
+    --accent: #000000;
+    --accent-soft: rgba(0,0,0,0.04);
+  }
+
+  /* ── Custom scrollbar ───────────────────────── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--text-dim); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
 
   html { scroll-behavior: smooth; }
 
@@ -45,15 +89,17 @@
     z-index: 100;
     backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
-    background: rgba(10,10,10,0.7);
+    background: rgba(10,10,10,0.75);
     border-bottom: 1px solid var(--border);
     padding: 0 5vw;
     height: 60px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    transition: background 0.3s;
+    transition: background var(--transition), border-color var(--transition);
   }
+
+  body.light-mode nav { background: rgba(248,248,246,0.8); }
 
   .nav-logo {
     font-family: var(--font-display);
@@ -62,8 +108,10 @@
     letter-spacing: -0.03em;
     color: var(--text);
     text-decoration: none;
+    transition: opacity var(--transition);
   }
 
+  .nav-logo:hover { opacity: 0.7; }
   .nav-logo span { color: var(--text-muted); }
 
   .nav-links {
@@ -79,10 +127,40 @@
     text-decoration: none;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    transition: color 0.2s;
+    transition: color var(--transition);
+    position: relative;
+    padding-bottom: 2px;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0;
+    width: 0; height: 1px;
+    background: var(--text);
+    transition: width var(--transition);
   }
 
   .nav-links a:hover { color: var(--text); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-links a.active { color: var(--text); }
+
+  .nav-right { display: flex; align-items: center; gap: 0.75rem; }
+
+  /* Theme toggle */
+  .theme-toggle {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border-hover);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
+  }
+
+  .theme-toggle:hover { background: var(--accent-soft); color: var(--text); }
 
   .nav-cta {
     font-family: var(--font-mono);
@@ -93,20 +171,83 @@
     color: var(--text);
     text-decoration: none;
     letter-spacing: 0.04em;
-    transition: background 0.2s, border-color 0.2s;
+    transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    display: inline-flex; align-items: center; gap: 6px;
   }
 
-  .nav-cta:hover { background: var(--accent-soft); border-color: rgba(255,255,255,0.3); }
+  .nav-cta:hover { background: var(--accent-soft); border-color: rgba(255,255,255,0.3); transform: translateY(-1px); }
+
+  /* Hamburger */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 6px;
+    border: none; background: none;
+  }
+
+  .nav-hamburger span {
+    display: block; width: 22px; height: 1.5px;
+    background: var(--text-muted);
+    transition: all var(--transition);
+  }
+
+  .nav-hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4px, -4px); }
+
+  /* Mobile nav drawer */
+  .nav-drawer {
+    display: none;
+    position: fixed;
+    top: 60px; left: 0; right: 0;
+    background: rgba(10,10,10,0.97);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 5vw 2rem;
+    z-index: 99;
+    flex-direction: column;
+    gap: 1.25rem;
+    transform: translateY(-10px);
+    opacity: 0;
+    transition: transform var(--transition), opacity var(--transition);
+  }
+
+  body.light-mode .nav-drawer { background: rgba(248,248,246,0.97); }
+  .nav-drawer.open { transform: translateY(0); opacity: 1; }
+
+  .nav-drawer a {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color var(--transition);
+  }
+
+  .nav-drawer a:hover { color: var(--text); }
 
   /* ─── HERO ─────────────────────────────────────── */
   #hero {
     min-height: 100vh;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4rem;
     padding: 120px 5vw 80px;
     position: relative;
     overflow: hidden;
+  }
+
+  .hero-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .hero-grid-bg {
@@ -204,15 +345,50 @@
     text-decoration: none;
     cursor: pointer;
     border: none;
-    transition: transform 0.2s, opacity 0.2s;
+    transition: transform var(--transition), opacity var(--transition), box-shadow var(--transition);
+    position: relative;
+    overflow: hidden;
   }
 
-  .btn:hover { transform: translateY(-1px); opacity: 0.85; }
-  .btn:active { transform: translateY(0); }
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.08);
+    opacity: 0;
+    transition: opacity var(--transition);
+  }
+
+  .btn:hover::after { opacity: 1; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+  .btn:active { transform: translateY(0); box-shadow: none; }
 
   .btn-primary { background: var(--text); color: #000; font-weight: 500; }
+  .btn-primary:hover { opacity: 0.92; }
   .btn-ghost { background: transparent; color: var(--text-muted); border: 1px solid var(--border-hover); }
-  .btn-ghost:hover { color: var(--text); background: var(--accent-soft); }
+  .btn-ghost:hover { color: var(--text); background: var(--accent-soft); border-color: rgba(255,255,255,0.25); }
+
+  /* ── Scroll-to-top button ───────────────────── */
+  #scroll-top {
+    position: fixed;
+    bottom: 32px; right: 32px;
+    z-index: 90;
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border-hover);
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition), transform var(--transition), background var(--transition);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+
+  #scroll-top.visible { opacity: 1; pointer-events: auto; }
+  #scroll-top:hover { background: var(--surface-2); transform: translateY(-2px); color: var(--text); }
 
   .hero-scroll {
     position: absolute;
@@ -644,6 +820,9 @@
     color: var(--text-dim);
   }
 
+  .footer-love { display: flex; align-items: center; gap: 6px; }
+  .footer-love span { color: #ef4444; font-size: 14px; }
+
   /* ─── ANIMATIONS ─────────────────────────────── */
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(20px); }
@@ -662,9 +841,6 @@
   }
 
   /* ─── HERO IMAGE ────────────────────────────────── */
-  #hero { flex-direction: row; justify-content: space-between; align-items: center; }
-
-  .hero-content { flex: 1; max-width: 640px; }
 
   .hero-image-wrap {
     position: relative;
@@ -749,10 +925,18 @@
     .about-card { position: static; }
     .skills-grid { grid-template-columns: 1fr; }
     .nav-links { display: none; }
-    #hero { flex-direction: column-reverse; gap: 3rem; padding-top: 140px; }
-    .hero-image-wrap { width: 200px; height: 200px; }
-    .hero-content { text-align: center; }
-    .hero-badge { margin: 0 auto 2.5rem; }
+    .nav-hamburger { display: flex; }
+    .nav-drawer { display: flex; }
+    #hero {
+      flex-direction: column-reverse;
+      gap: 2.5rem;
+      padding-top: 140px;
+      align-items: center;
+      text-align: center;
+    }
+    .hero-content { align-items: center; }
+    .hero-name { font-size: clamp(38px, 12vw, 64px); }
+    .hero-image-wrap { width: 180px; height: 180px; }
     .hero-actions { justify-content: center; }
     .hero-scroll { left: 50%; transform: translateX(-50%); }
   }
@@ -775,8 +959,29 @@
     <li><a href="#projects">Projects</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-  <a href="#" class="nav-cta" id="download-cv" download>Download CV</a>
+  <div class="nav-right">
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark mode" title="Toggle theme">☀</button>
+    <a href="cv.pdf" download="Gian_Ahron_Lagahit_CV.pdf" class="nav-cta" id="download-cv">
+      ↓ Download CV
+    </a>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
+
+<!-- ── MOBILE NAV DRAWER ─────────────────────────── -->
+<div class="nav-drawer" id="nav-drawer" aria-hidden="true">
+  <a href="#about" class="drawer-link">About</a>
+  <a href="#education" class="drawer-link">Education</a>
+  <a href="#skills" class="drawer-link">Skills</a>
+  <a href="#projects" class="drawer-link">Projects</a>
+  <a href="#contact" class="drawer-link">Contact</a>
+  <a href="Gian_Ahron_Lagahit_CV.pdf" download="Gian_Ahron_Lagahit_CV.pdf" class="drawer-link">↓ Download CV</a>
+</div>
+
+<!-- ── SCROLL TO TOP ─────────────────────────────── -->
+<button id="scroll-top" aria-label="Scroll to top" title="Back to top">↑</button>
 
 <!-- ── HERO ──────────────────────────────────────── -->
 <section id="hero">
@@ -806,8 +1011,8 @@
   <div class="hero-image-wrap">
     <div class="hero-image">
       <img
-        src="YOUR_PHOTO_HERE.jpg"
-        alt="Gian Ahron Lagahit"
+      src="image.jpg"
+      alt="Gian Ahron Lagahit"
         onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'hero-image-fallback\'>GA</div>';"
       />
     </div>
@@ -904,26 +1109,34 @@
     <div class="skill-group">
       <div class="skill-group-label">Frontend</div>
       <div class="skill-tags">
-        <span class="skill-tag">HTML</span>
-        <span class="skill-tag">CSS</span>
-        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">Next.js 14</span>
+        <span class="skill-tag">React.js</span>
+        <span class="skill-tag">TypeScript</span>
+        <span class="skill-tag">Tailwind CSS</span>
+        <span class="skill-tag">Zustand</span>
+        <span class="skill-tag">HTML5/CSS3</span>
       </div>
     </div>
     <div class="skill-group">
       <div class="skill-group-label">Backend</div>
       <div class="skill-tags">
-        <span class="skill-tag">PHP</span>
+        <span class="skill-tag">Node.js</span>
+        <span class="skill-tag">Express.js</span>
+        <span class="skill-tag">PostgreSQL</span>
         <span class="skill-tag">MySQL</span>
-        <span class="skill-tag">C#</span>
+        <span class="skill-tag">PHP</span>
+        <span class="skill-tag">RESTful APIs</span>
       </div>
     </div>
     <div class="skill-group">
       <div class="skill-group-label">Other</div>
       <div class="skill-tags">
-        <span class="skill-tag">UI Design</span>
-        <span class="skill-tag">Problem Solving</span>
-        <span class="skill-tag">Debugging</span>
-        <span class="skill-tag">System Dev</span>
+        <span class="skill-tag">UML Modeling</span>
+        <span class="skill-tag">ERD Design</span>
+        <span class="skill-tag">Git/GitHub</span>
+        <span class="skill-tag">Canva</span>
+        <span class="skill-tag">WordPress</span>
+        <span class="skill-tag">Vercel</span>
       </div>
     </div>
   </div>
@@ -950,7 +1163,22 @@
     </div>
 
     <div class="project-card">
-      <div class="project-num">02</div>
+  <div class="project-num">02</div>
+  <div class="project-title">Multi-Tenant SaaS POS</div>
+  <div class="project-desc">A professional cloud-based Point of Sale platform. It allows multiple businesses to manage sales, track real-time inventory, and view data analytics under a secure, subscription-based model. Built for scalability and high performance.</div>
+  <div class="project-footer">
+    <div class="project-stack">
+      <span class="stack-pill">Next.js 14</span>
+      <span class="stack-pill">Node.js</span>
+      <span class="stack-pill">PostgreSQL</span>
+      <span class="stack-pill">Tailwind</span>
+    </div>
+    <span class="project-arrow">↗</span>
+  </div>
+</div>
+
+    <div class="project-card">
+      <div class="project-num">03</div>
       <div class="project-title">C# OOP System</div>
       <div class="project-desc">A console and GUI-based system demonstrating core object-oriented programming principles — Encapsulation, Inheritance, Polymorphism, and Abstraction — applied to a real-world domain problem.</div>
       <div class="project-footer">
@@ -964,7 +1192,7 @@
     </div>
 
     <div class="project-card">
-      <div class="project-num">03</div>
+      <div class="project-num">04</div>
       <div class="project-title">Portfolio Website</div>
       <div class="project-desc">This site. A minimalist personal branding portfolio focused on clean design, performance, and developer-grade aesthetics. Built entirely with vanilla HTML, CSS, and JavaScript — no frameworks, no bloat.</div>
       <div class="project-footer">
@@ -1012,7 +1240,6 @@
 <!-- ── FOOTER ─────────────────────────────────────── -->
 <footer>
   <span>© 2025 Gian Ahron Lagahit</span>
-  <span>Designed &amp; Built by Gian</span>
 </footer>
 
 <script>
@@ -1023,68 +1250,114 @@ const roles = [
   'System Builder',
   'Clean Code Advocate'
 ];
-let roleIndex = 0;
-let charIndex = 0;
-let deleting = false;
-const el = document.getElementById('typed-text');
+let roleIndex = 0, charIndex = 0, deleting = false;
+const typedEl = document.getElementById('typed-text');
 
 function type() {
   const current = roles[roleIndex];
   if (!deleting) {
-    el.textContent = current.slice(0, charIndex + 1);
+    typedEl.textContent = current.slice(0, charIndex + 1);
     charIndex++;
     if (charIndex === current.length) {
-      setTimeout(() => { deleting = true; type(); }, 2000);
+      setTimeout(() => { deleting = true; type(); }, 2200);
       return;
     }
   } else {
-    el.textContent = current.slice(0, charIndex - 1);
+    typedEl.textContent = current.slice(0, charIndex - 1);
     charIndex--;
     if (charIndex === 0) {
       deleting = false;
       roleIndex = (roleIndex + 1) % roles.length;
     }
   }
-  setTimeout(type, deleting ? 40 : 80);
+  setTimeout(type, deleting ? 38 : 75);
 }
-
 setTimeout(type, 1400);
 
 /* ── Scroll reveal ────────────────────────────────── */
 const revealEls = document.querySelectorAll('.reveal');
-const observer = new IntersectionObserver((entries) => {
+const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((e, i) => {
     if (e.isIntersecting) {
-      e.target.style.transitionDelay = (i * 0.07) + 's';
+      e.target.style.transitionDelay = (i * 0.06) + 's';
       e.target.classList.add('visible');
-      observer.unobserve(e.target);
+      revealObserver.unobserve(e.target);
     }
   });
-}, { threshold: 0.1 });
-
-revealEls.forEach(el => observer.observe(el));
-
-/* ── CV Download placeholder ──────────────────────── */
-document.getElementById('download-cv').addEventListener('click', function(e) {
-  e.preventDefault();
-  alert('CV download coming soon! Please contact via email for a copy.');
-});
+}, { threshold: 0.08 });
+revealEls.forEach(el => revealObserver.observe(el));
 
 /* ── Active nav link on scroll ─────────────────────── */
 const sections = document.querySelectorAll('section[id]');
 const navLinks = document.querySelectorAll('.nav-links a');
 
-window.addEventListener('scroll', () => {
+function updateActiveNav() {
   let current = '';
   sections.forEach(s => {
-    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    if (window.scrollY >= s.offsetTop - 120) current = s.id;
   });
   navLinks.forEach(a => {
-    a.style.color = a.getAttribute('href') === '#' + current
-      ? 'var(--text)'
-      : 'var(--text-muted)';
+    const isActive = a.getAttribute('href') === '#' + current;
+    a.classList.toggle('active', isActive);
   });
+}
+
+/* ── Scroll-to-top ────────────────────────────────── */
+const scrollTopBtn = document.getElementById('scroll-top');
+
+window.addEventListener('scroll', () => {
+  updateActiveNav();
+  scrollTopBtn.classList.toggle('visible', window.scrollY > 500);
 }, { passive: true });
+
+scrollTopBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* ── Dark / Light mode toggle ─────────────────────── */
+const themeToggle = document.getElementById('theme-toggle');
+const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+const savedTheme = localStorage.getItem('theme');
+
+function applyTheme(light) {
+  document.body.classList.toggle('light-mode', light);
+  themeToggle.textContent = light ? '☾' : '☀';
+  themeToggle.title = light ? 'Switch to dark mode' : 'Switch to light mode';
+}
+
+// Default: respect OS preference, but saved setting wins
+applyTheme(savedTheme === 'light' || (!savedTheme && !prefersDark.matches));
+
+themeToggle.addEventListener('click', () => {
+  const isLight = document.body.classList.toggle('light-mode');
+  localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  themeToggle.textContent = isLight ? '☾' : '☀';
+  themeToggle.title = isLight ? 'Switch to dark mode' : 'Switch to light mode';
+});
+
+/* ── Hamburger / mobile drawer ────────────────────── */
+const hamburger = document.getElementById('nav-hamburger');
+const drawer = document.getElementById('nav-drawer');
+const drawerLinks = document.querySelectorAll('.drawer-link');
+
+function closeDrawer() {
+  hamburger.classList.remove('open');
+  drawer.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', 'false');
+  drawer.setAttribute('aria-hidden', 'true');
+}
+
+hamburger.addEventListener('click', () => {
+  const isOpen = hamburger.classList.toggle('open');
+  drawer.classList.toggle('open', isOpen);
+  hamburger.setAttribute('aria-expanded', isOpen);
+  drawer.setAttribute('aria-hidden', !isOpen);
+});
+
+drawerLinks.forEach(link => link.addEventListener('click', closeDrawer));
+document.addEventListener('click', e => {
+  if (!e.target.closest('nav') && !e.target.closest('#nav-drawer')) closeDrawer();
+});
 </script>
 </body>
 </html>
